@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Create Account</h2>
+        
+        <input type="text" id="fullname" placeholder="Full Name" required>
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="button" id="signup-btn">Sign Up</button>
+        
+        <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+
+    <script>
+        document.getElementById('signup-btn').addEventListener('click', function() {
+            const fullName = document.getElementById('fullname').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // जाँचें कि कोई भी फील्ड खाली तो नहीं है
+            if (!fullName || !username || !password) {
+                alert('Please fill all the fields.');
+                return;
+            }
+
+            // 1. localStorage से पुराने यूजर्स की लिस्ट निकालें
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            // 2. जाँचें कि क्या यह यूजरनेम पहले से मौजूद है
+            const userExists = users.some(user => user.username === username);
+
+            if (userExists) {
+                alert('Username already exists. Please choose another one.');
+            } else {
+                // 3. नए यूजर को लिस्ट में जोड़ें
+                users.push({ fullName, username, password });
+                
+                // 4. नई लिस्ट को वापस localStorage में सेव करें
+                localStorage.setItem('users', JSON.stringify(users));
+
+                alert('Signup successful! Please login now.');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

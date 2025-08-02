@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Login</h2>
+        
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button type="button" id="login-btn">Login</button>
+
+        <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </div>
+
+    <script>
+        document.getElementById('login-btn').addEventListener('click', function() {
+            
+            // 1. उपयोगकर्ता द्वारा डाले गए यूज़रनेम और पासवर्ड को पकड़ें
+            const enteredUsername = document.getElementById('username').value;
+            const enteredPassword = document.getElementById('password').value;
+
+            // 2. localStorage से यूजर्स की लिस्ट निकालें
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            // 3. उस यूजर को ढूंढें जिसका यूजरनेम और पासवर्ड मैच करता हो
+            const foundUser = users.find(user => user.username === enteredUsername && user.password === enteredPassword);
+
+            if (foundUser) {
+                // अगर यूजर मिल गया, तो लॉगिन सफल
+                alert('Login Successful!');
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'home.html';
+            } else {
+                // अगर यूजर नहीं मिला, तो चेतावनी दिखाओ
+                alert('Wrong username or password.');
+            }
+        });
+    </script>
+</body>
+</html>

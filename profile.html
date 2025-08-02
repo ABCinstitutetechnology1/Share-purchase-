@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>My Profile</h1>
+        </header>
+
+        <main class="app-main">
+            <div class="profile-details">
+                <p><strong>Full Name:</strong> John Doe</p>
+                <p><strong>Username:</strong> johndoe99</p>
+                <p><strong>Member Since:</strong> Aug 2, 2025</p>
+            </div>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-item">Home</a>
+            <a href="wallet.html" class="nav-item">Wallet</a>
+            <a href="profile.html" class="nav-item active">Profile</a>
+            <a href="#" class="nav-item" onclick="alert('Customer Service: Coming Soon!')">Support</a>
+        </nav>
+    </div>
+    
+    <script>
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            // लॉगआउट करने पर, हम मेमोरी से फ्लैग हटा देंगे
+            localStorage.removeItem('isLoggedIn');
+            // अब लॉगिन पेज पर भेजें
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
